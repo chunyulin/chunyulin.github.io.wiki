@@ -1,4 +1,4 @@
-* Install script
+Foreman install
 
 
     foreman-installer --reset-foreman-db --verbose \
