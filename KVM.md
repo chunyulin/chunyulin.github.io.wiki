@@ -1,3 +1,5 @@
+See [[https://www.scaleway.com/en/docs/install-kvm-hypervisor-on-baremetal/]]  for detail.
+
 Check env:
 
     grep -E '(vmx|svm)' /proc/cpuinfo
