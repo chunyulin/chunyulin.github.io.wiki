@@ -13,8 +13,13 @@ Install libvirt
 
 Create a VM
 
-    # http://ftp.twaren.net/Linux/CentOS/7.7.1908/isos/x86_64/CentOS-7-x86_64-NetInstall-1908.iso
-    virt-install --name=vm001 --vcpus=1 --memory=1024 --cdrom=./CentOS-7-x86_64-NetInstall-1908.iso --disk size=5 --os-variant=centos7.0
+    mkdir -p /data/kvm
+    virt-install --name=vm001 --vcpus=1 --memory=1024 --location 'http://ftp.twaren.net/Linux/CentOS/7/os/x86_64/' --disk path=/data/kvm/vm001.img,size=5 --os-variant=centos7.0 --network bridge=virbr0 --graphics none --console pty,target_type=serial --extra-args 'console=ttyS0,115200n8 serial'
+    virsh shutdown vm001
+    guestmount -d vm001 -i /mnt
+    ln -s /mnt/lib/systemd/system/getty@.service /mnt/etc/systemd/system/getty.target.wants/getty@ttyS0.service
+    umount /mnt
+    virsh start vm001 --console
 
 Edit a VM
 
