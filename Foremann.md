@@ -23,3 +23,6 @@ Foreman install
     --foreman-proxy-bmc-default-provider  ipmitool
 
 Add existing node
+
+    puppetserver ca list
+    puppetserver ca sign
