@@ -20,9 +20,36 @@ Being part of EGI requires registration in the Grid Configuration Database (GOCD
         ldapsearch -x -LLL -h lcg-bdii.cern.ch -p 2170 -b 'GLUE2DomainID=urn:ad:TW-NCHC,GLUE2GroupID=grid,o=glue' -s base
         ldapsearch -x -LLL -h lcg-bdii.cern.ch -p 2170 -b 'GLUE2GroupiID=services,GLUE2DomainID=urn:ad:TW-NCHC,GLUE2GroupID=grid,o=glue'
 
+* Check the glue service: 
+
+        ldapsearch -x -h ce01.grid.nchc.org.tw -p 2170 -b mds-vo-name=TW-NCHC,o=grid objectclass=GlueService | perl -p00e 's/\r?\n //g' | grep Endpoint:
+        
+        GlueServiceEndpoint: gsiftp://ce02.grid.nchc.org.tw:2811/jobs
+        GlueServiceEndpoint: httpg://se01.grid.nchc.org.tw:8446/srm/managerv2
+
+* Check glue2:
+
+        ldapsearch -x -h ce02.grid.nchc.org.tw -p 2170 -b GLUE2DomainID=TW-NCHC,o=glue objectclass=GLUE2Endpoint | perl -p00e 's/\r?\n //g' | grep URL:
+        GLUE2EndpointURL: https://se01.grid.nchc.org.tw:443
+        GLUE2EndpointURL: xroot://se01.grid.nchc.org.tw:1094
+        GLUE2EndpointURL: https://se01.grid.nchc.org.tw:443
+        GLUE2EndpointURL: gsiftp://se01.grid.nchc.org.tw:2811
+        GLUE2EndpointURL: httpg://se01.grid.nchc.org.tw:8446/srm/managerv2
+        GLUE2EndpointURL: ldap://ce02.grid.nchc.org.tw:2135/Mds-Vo-Name=local,o=grid
+        GLUE2EndpointURL: ldap://ce02.grid.nchc.org.tw:2135/Mds-Vo-Name=resource,o=grid
+        GLUE2EndpointURL: ldap://ce02.grid.nchc.org.tw:2135/o=glue
+        GLUE2EndpointURL: https://ce02.grid.nchc.org.tw:60000/arex
+        GLUE2EndpointURL: https://ce02.grid.nchc.org.tw:60000/arex
+        GLUE2EndpointURL: https://ce02.grid.nchc.org.tw:60000/arex
+        GLUE2EndpointURL: https://ce02.grid.nchc.org.tw:60000/arex
+        GLUE2EndpointURL: https://ce02.grid.nchc.org.tw:60000/arex
+        GLUE2EndpointURL: https://ce02.grid.nchc.org.tw:60000/arex
+        GLUE2EndpointURL: https://ce02.grid.nchc.org.tw:60000/arex
+        GLUE2EndpointURL: gsiftp://ce02.grid.nchc.org.tw:2811/jobs
+
 
 # Ref:
-* [EGI publish](https://wiki.egi.eu/wiki/MAN01_How_to_publish_Site_Information)
+* [EGI publish](https://wiki.egi.eu/wiki/MAN01_How_to_publish_Site_Information): Site/Resource BDII.
 * See [List of GOCDB service](https://wiki.egi.eu/wiki/GOCDB/Input_System_User_Documentation)
 * [Old paper about BDII](http://cds.cern.ch/record/865688/files/p723.pdf)
 
