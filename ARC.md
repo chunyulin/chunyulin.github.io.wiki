@@ -22,8 +22,10 @@ Being part of EGI requires registration in the Grid Configuration Database (GOCD
 
 
 # Ref:
+* [EGI publish](https://wiki.egi.eu/wiki/MAN01_How_to_publish_Site_Information)
 * See [List of GOCDB service](https://wiki.egi.eu/wiki/GOCDB/Input_System_User_Documentation)
 * [Old paper about BDII](http://cds.cern.ch/record/865688/files/p723.pdf)
+
 
 # ARC6 on C7
 * Install emi-site-bdii
