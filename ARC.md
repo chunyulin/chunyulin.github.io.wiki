@@ -8,6 +8,7 @@ Being part of EGI requires registration in the Grid Configuration Database (GOCD
 
 # GOCDB config for ARC
 * Site GIIS URL, the ldap endpoint for GLUE2 info: `ldap://ce01.grid.nchc.org.tw:2135/GLUE2DomainID=urn:ad:TW-NCHC,o=glue`
+* * Old one is `ldap://ce02.grid.nchc.org.tw:2170/mds-vo-name=TW-NCHC,o=grid`
 * Service `ARC-CE` endpoint to specify the GLUE2 LDAP: `ldap://ce01.grid.nchc.org.tw:2135/GLUE2GroupID=services,o=glue`
 
 # Check config:
