@@ -1,0 +1,31 @@
+#  Intro
+* DFT(Hohenberg-Kohn them): ground state structure and unique E0 in terms of n(r), instead of n(r1,r2,...rn)
+
+# Cheat sheet
+* ISTART: 0-new 1-continuation
+* NSW/NELM: # steps of ion and electron.
+* EDIFFG/EDIFFG: convergent tolerence of ion/electron run. Set to 0 to fail back to NSW/NELM
+* PREC
+* LCHARG/LWAVE: Read CHGCAR/WAVECAR
+* ISMEAR/SIGMA: Smearing width in eV
+* ENCUT: cutoff energy for the planewave basis set in eV.
+
+* NPAR: sqrt(number of cores)
+* NSIM: 1
+* LPLANE: data distribution in real space done plane-wise (F for fast network)
+* LSCALU: ScalaPack
+
+
+
+
+
+
+
+# Calculations
+* Binding energy
+* Struc opt
+* self-consistent field method (SCF)
+* Final DoS/band electronic properties
+
+# Misc
+ 
