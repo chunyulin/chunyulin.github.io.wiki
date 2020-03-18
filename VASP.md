@@ -11,7 +11,7 @@
 * ENCUT: cutoff energy for the planewave basis set in eV.
 
 * NPAR: sqrt(number of cores)
-* NSIM: 1
+* NSIM: for RMM-DIIS algorithm (IALGO=48) working in blocked mode.
 * LPLANE: data distribution in real space done plane-wise (F for fast network)
 * LSCALU: ScalaPack
 
