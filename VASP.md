@@ -17,10 +17,6 @@
 
 
 
-
-
-
-
 # Calculations
 * Binding energy
 * Struc opt
@@ -28,4 +24,6 @@
 * Final DoS/band electronic properties
 
 # Misc
- 
+* In "Generalized Neural-Network Representation of High-Dimensional Potential-Energy Surfaces" (PRL98, 146401(2007)), ETH group propose DFT-based PES approximator. The idea is to first transform the atom coor to the symmetric form, each of which then fed into subnet where the energy contribution can be calculated. 
+In "Learning Free Energy Landscapes Using ANN (1708.09757)"
+
