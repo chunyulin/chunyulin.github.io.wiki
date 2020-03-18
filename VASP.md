@@ -25,6 +25,7 @@
 * Level of appro: GenGradA with PBE functional
 * DFT-D3 (BJ correction for dispersion interaction.
 * Ele structure by PAW formulism with cutoff 400eV 
+* For NEB, BFGS (quasi-Newton) algorithm is an iterative method for solving unconstrained nonlinear optimization problems.
 
 # Misc
 * In "Generalized Neural-Network Representation of High-Dimensional Potential-Energy Surfaces" (PRL98, 146401(2007)), ETH group propose DFT-based PES approximator. The idea is to first transform the atom coor to the symmetric form, each of which then fed into subnet where the energy contribution can be calculated. 
