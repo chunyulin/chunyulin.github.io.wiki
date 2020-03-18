@@ -22,6 +22,9 @@
 * Struc opt
 * self-consistent field method (SCF)
 * Final DoS/band electronic properties
+* Level of appro: GenGradA with PBE functional
+* DFT-D3 (BJ correction for dispersion interaction.
+* Ele structure by PAW formulism with cutoff 400eV 
 
 # Misc
 * In "Generalized Neural-Network Representation of High-Dimensional Potential-Energy Surfaces" (PRL98, 146401(2007)), ETH group propose DFT-based PES approximator. The idea is to first transform the atom coor to the symmetric form, each of which then fed into subnet where the energy contribution can be calculated. 
