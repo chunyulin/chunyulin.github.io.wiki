@@ -1,9 +1,9 @@
-This is my memo of building GstLAL in an aarch64 machine. It is similar but slightly more complex than on a usual x86 machine. Becasue some package is not new or missing and has to be built by ourselves.
+This is my note of building GstLAL in an aarch64 machine. It is similar but slightly more complex than on a usual x86 machine, as some default package on aarch64 OS is not new or missing and has to be built by ourselves.
 
 Env: CentOS7 + gcc 4.8.5 + python 2.7.18
 
 # Install framecpp from the LDAS_tool gitlab repository:
-* I need to build Boost-1.73 first since I don't have that in my system.
+* Need to build Boost-1.73 first.
 * git clone LDAS_Tool from https://git.ligo.org/ldastools/LDAS_Tools and build. 
 
 # Install gstreamer
