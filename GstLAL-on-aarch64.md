@@ -18,7 +18,6 @@ Memo of building GstLAL in an aarch64 machine, similar but slightly more complex
 
 ## Build Condor.   
 1) install boost169-devel from epel
-2) configure_redhat
-3) 
-make rpm...
+2) Run `configure_redhat` in the htcondor folder.
+3) `make package` or `make rpm`
 
