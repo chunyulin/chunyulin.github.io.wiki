@@ -55,5 +55,23 @@ Being part of EGI requires registration in the Grid Configuration Database (GOCD
 
 
 # ARC6 on C7
-* Install emi-site-bdii
-* Install ldap...
+* yum Install bdii in UMD, arc6 in epel.
+* ARC runtime env ENV/GLITE in /usr/share/arc/rte:
+```
+#!/bin/sh
+## SE related
+export DPM_HOST=se01.grid.nchc.org.tw
+export DPNS_HOST=se01.grid.nchc.org.tw
+export LCG_GFAL_INFOSYS="bdii.grid.sinica.edu.tw:2170,lcg-bdii.cern.ch:2170"
+export VO_CMS_SW_DIR=/cvmfs/cms.cern.ch
+## Condor
+###export RUNTIME_ENABLE_MULTICORE_SCRATCH=1  ## Seem to be a default since 2016...
+## for the UUGS ticket https://ggus.eu/index.php?mode=ticket_info&ticket_id=140913
+export GLOBUS_LOCATION=/
+```
+* Add the following into ENV/PROXY. And `arcctl rte enable` them
+```
+export VO_ENMR_EU_SW_DIR=/cvmfs/wenmr.egi.eu
+```
+
+
