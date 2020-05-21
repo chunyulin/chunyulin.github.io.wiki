@@ -54,9 +54,14 @@ Being part of EGI requires registration in the Grid Configuration Database (GOCD
 * [Old paper about BDII](http://cds.cern.ch/record/865688/files/p723.pdf)
 
 
+# General CE install
+* yum install lcas-plugins* lcmaps-plugins-*
+* Modify /etc/lcas /etc/lcmaps
+
 # ARC6 on C7
-* yum Install bdii in UMD, arc6 in epel.
+* yum install bdii, bdii-config-site, emi-bdii-site, glite-info-static
 * ARC runtime env ENV/GLITE in /usr/share/arc/rte:
+
 ```
 #!/bin/sh
 ## SE related
