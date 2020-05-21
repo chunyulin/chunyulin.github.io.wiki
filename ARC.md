@@ -59,8 +59,9 @@ Being part of EGI requires registration in the Grid Configuration Database (GOCD
 * Modify /etc/lcas /etc/lcmaps
 
 # ARC6 on C7
-* yum install bdii, bdii-config-site, emi-bdii-site, glite-info-static
-* ARC runtime env ENV/GLITE in /usr/share/arc/rte:
+* `yum install bdii bdii-config-site emi-bdii-site glite-info-static` and config Site-BDII
+* Enable and set default ARC runtime env: `arcctl rte default ENV/GLITE ENV/PROXY`
+* Runtime env  `/usr/share/arc/rte/ENV/GLITE`:
 
 ```
 #!/bin/sh
