@@ -1,6 +1,8 @@
-List of benchmark applications:
+## Performance tools
+* dyninst https://github.com/dyninst/dyninst
+* PAPI
 
-### Applications:
+### Application code:
 * VASP
 * LAMMPS http://lammps.sandia.gov/
 * GADGET http://www.mpa-garching.mpg.de/gadget/
