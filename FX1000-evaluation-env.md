@@ -1,6 +1,10 @@
 # Overview
-* RHEL 7.7 @ kernel 3.10.0  [[Official info]](https://postk-web.r-ccs.riken.jp/spec.html#SystemConfiguration)
-* Login in the Forticlient VPN (no OTP)
+* Login Node : Fujitsu PRIMERGY server
+* Compute node : "FX1000" 48 nodes
+* CPU : A64FX, 2.2 GHz, 48+2 assistance cores, MEMORY : 32 GB
+* OS : RHEL 8.0 for compute nodes, RHEL7 for login node [[Official info]](https://postk-web.r-ccs.riken.jp/spec.html#SystemConfiguration)
+* File Server (FEFS) : Fujitsu PRIMERGY server-based file server
+* VPN device : FortiGate 
 * Compilers: fcc(px), C++ FCC(px), frt(px)
 * Batch: q48node, max 3 hours @ 48 nodes, default 10 mins
 * Batch op: `pjstat -A`, `pjsub run.sh`, `pjdel <jid>`
