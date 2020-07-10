@@ -30,9 +30,9 @@ mpiexec ./a.out
 
 
 
-# Compile script:
+# Compile scripts:
 ## Install CMAKE
-Compile with default compiler on FX1000: `./bootstrap --prefix=${HOME}/local/cmake; make`
+Compiled with default compiler on FX1000: `./bootstrap --prefix=${HOME}/local/cmake; make`
 
 ## Install Dendro-5
 ```
@@ -50,7 +50,7 @@ Compile with default compiler on FX1000: `./bootstrap --prefix=${HOME}/local/cma
           -DBLAS_LIBRARIES="-lfj90f"
 ```
 
-The installation scrit on our ARM cluster is,
+To install on our ARM cluster, use
 ```
 cmake ../ \
           -DCMAKE_C_COMPILER=gcc   -DCMAKE_CXX_COMPILER=g++   -DCMAKE_Fortran_COMPILER=gfortran   \
@@ -62,6 +62,7 @@ cmake ../ \
           -DCMAKE_CXX_FLAGS="-O3 -DNLSM_PROFILE_HUMAN_READABLE  -U__SIZEOF_INT128__" \
           -DWITH_BLAS_LAPACK=ON
 ```
+
 Note on FX1000:
 * Modified `__int128` to `long long` as the `fcc` compiler does not support it.
 * Use `FJLAPACK` on system: `fccpx blas_example.c -L/opt/FJSVxtclanga/tcsds-1.2.25/lib64 -lfjlapack -lfj90f -lfj90i -lfjsrcinfo`
@@ -83,7 +84,7 @@ make -j8; make install
 ```
 
 ## OpenBLAS
-Submit compilation, and modify `-march=armv8.2-a` in `Makefile.arm64`
+Submit compilation to worker nodes, and modify `-march=armv8.2-a` in `Makefile.arm64`
 ```
 make -j8 CC=fcc FC=frt TARGET=ARMV8
 make PREFIX=${HOME}/local  install
