@@ -31,10 +31,10 @@ mpiexec ./a.out
 
 
 # Compile script:
-## cmake
-Compile with default compiler `/bootstrap --prefix=${HOME}/local/cmake; make`
+## Install CMAKE
+Compile with default compiler on FX1000: `./bootstrap --prefix=${HOME}/local/cmake; make`
 
-## Dendro-GR (Dendro 5 actually)
+## Install Dendro-5
 ```
 ~/local/cmake/bin/cmake  ../   \
           -DCMAKE_C_COMPILER=fccpx   -DCMAKE_CXX_COMPILER=FCCpx   -DCMAKE_Fortran_COMPILER=frtpx \
@@ -49,7 +49,8 @@ Compile with default compiler `/bootstrap --prefix=${HOME}/local/cmake; make`
           -DLAPACK_LIBRARIES="-L/opt/FJSVxtclanga/tcsds-1.2.25/lib64 -lfjlapack_ilp64 -lfj90f -lfj90i -lfjsrcinfo" \
           -DBLAS_LIBRARIES="-lfj90f"
 ```
-Or, On ARM cluster,
+
+The installation scrit on our ARM cluster is,
 ```
 cmake ../ \
           -DCMAKE_C_COMPILER=gcc   -DCMAKE_CXX_COMPILER=g++   -DCMAKE_Fortran_COMPILER=gfortran   \
@@ -61,12 +62,12 @@ cmake ../ \
           -DCMAKE_CXX_FLAGS="-O3 -DNLSM_PROFILE_HUMAN_READABLE  -U__SIZEOF_INT128__" \
           -DWITH_BLAS_LAPACK=ON
 ```
+Note on FX1000:
+* Modified `__int128` to `long long` as the `fcc` compiler does not support it.
+* Use `FJLAPACK` on system: `fccpx blas_example.c -L/opt/FJSVxtclanga/tcsds-1.2.25/lib64 -lfjlapack -lfj90f -lfj90i -lfjsrcinfo`
+* Care about the blas function: `DSYEV(...work...)` vs `DSYEV(...work[0]...)`
 
-* Modified `__int128` to `long long` as the fcc compiler does not support it.
-* FJLAPACK: `fccpx blas_example.c -L/opt/FJSVxtclanga/tcsds-1.2.25/lib64 -lfjlapack -lfj90f -lfj90i -lfjsrcinfo`
-* DSYEV( work vs work[0] )
-
-## FFTW
+## Install FFTW
 ```
 CONFIG="--enable-shared --enable-threads --enable-openmp --host=aarch64-unknown-linux-gnu"
 export CC=fccpx
@@ -80,16 +81,19 @@ make clean
 ./configure --prefix=${HOME}/local --enable-float ${CONFIG}
 make -j8; make install
 ```
+
 ## OpenBLAS
 Submit compilation, and modify `-march=armv8.2-a` in `Makefile.arm64`
 ```
 make -j8 CC=fcc FC=frt TARGET=ARMV8
 make PREFIX=${HOME}/local  install
 ```
+
 ## PAPI
 ```
 CC=fccpx F77=frtpx ./configure --prefix=${HOME}/local --with-ffsll -with-walltimer=cycle -with-tls=__thread  --with-CPU=arm64 --with-virtualtimer=perfctr --host=aarch64-unknown-linux
 ```
-## Build-in lib:
+
+## Some FX1000 Build-in libraries:
 * PAPI: `/opt/FJSVxos/devkit/aarch64/rfs/usr/{lib64, inculde}
 * BLAS/Lapack: `/opt/FJSVxtclanga/tcsds-1.2.25/(lib64,include}`, `-lfjlapack(sve) -lfjscalapack -lfjomp`
