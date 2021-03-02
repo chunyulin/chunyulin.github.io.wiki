@@ -10,12 +10,25 @@ Env: CentOS7 + gcc 4.8.5 + python 2.7.18
 - Compile gstreamer, plugin-base, plugin-good, plugin-bad. 
 ```
 # yum install libxml2-devel glib2-devel bison flex orc-devel openssl-devel
+
+# cat gocom_all
 export PKG_CONFIG_PATH=${HOME}/local/lib/pkgconfig
-...
-wget https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-1.18.3.tar.xz
-unxz gst-plugins-bad-1.18.3.tar.xz
-tar xvf gst-plugins-bad-1.18.3.tar
-( cd ii; ./configure --prefix=${HOME}/local; make -j; make install )
+PREFIX=${HOME}/local
+VER=1.16.3
+
+make_all() {
+  code=$1
+  ver=${VER}
+  curl -O https://gstreamer.freedesktop.org/src/${code}/${code}-${VER}.tar.xz
+  unxz ${code}-${VER}.tar.xz
+  tar xvf ${code}-${VER}.tar
+  ( cd ${code}-${VER}; ./configure --prefix=${PREFIX}; make -j; make install )
+}
+
+make_all gstreamer
+make_all gst-plugins-base
+make_all gst-plugins-good
+make_all gst-plugins-bad
 ```
 
 # Install LAL
