@@ -1,6 +1,16 @@
 This is my note of building GstLAL in an aarch64 machine. It is similar but slightly more complex than on a usual x86 machine, as some default package on aarch64 OS is not new or missing and has to be built by ourselves.
 
-Env: CentOS7 + gcc 4.8.5 + python 2.7.18
+Env: CentOS7 + gcc 4.8.5 + python 2.7.18.
+
+The installation sequence are:
+- metaio libframe gsl hdf5
+- python
+- gstreamer + plugins
+- lalsuite
+- gstlal
+
+
+
 # Install Python-2
 ```
 CC=icc  \
