@@ -1,7 +1,13 @@
 This is my note of building GstLAL in an aarch64 machine. It is similar but slightly more complex than on a usual x86 machine, as some default package on aarch64 OS is not new or missing and has to be built by ourselves.
 
 Env: CentOS7 + gcc 4.8.5 + python 2.7.18
-
+# Install Python-2
+```
+CC=icc  \
+    ./configure --prefix=${HOME}/pkg/Python/2.7.18 --enable-optimizations --with-ensurepip --enable-shared \
+    --with-icc --with-cxx-main=icpc --with-threads --enable-unicode=ucs4
+make; make install
+```
 # Install gstreamer (>1.16.3)
 - Compile gstreamer, plugin-base, plugin-good, plugin-bad. 
 ```
