@@ -2,10 +2,6 @@ This is my note of building GstLAL in an aarch64 machine. It is similar but slig
 
 Env: CentOS7 + gcc 4.8.5 + python 2.7.18
 
-# Install framecpp from the LDAS_tool gitlab repository:
-* Need to build Boost-1.73 first.
-* git clone LDAS_Tool from https://git.ligo.org/ldastools/LDAS_Tools and build. 
-
 # Install gstreamer (>1.16.3)
 - Compile gstreamer, plugin-base, plugin-good, plugin-bad. 
 ```
@@ -31,9 +27,24 @@ make_all gst-plugins-base
 make_all gst-plugins-good --disable-x
 make_all gst-plugins-bad
 ```
+# Install libframe, metaio
+```
+PREFIX=${HOME}/local
+make_metaio() {
+ curl -O http://software.igwn.org/lscsoft/source/metaio-8.5.1
+ tar zxvf metaio-8.5.1.tar.gz
+ ( cd metaio-8.5.1; ./configure --prefix=${PREFIX}; make -j; make install )
+}
+make_libframe() {
+ curl -O https://lappweb.in2p3.fr/virgo/FrameL/libframe-8.33
+ tar zxvf libframe-8.33.tar.gz
+ ( cd v8r33; autoreconf --install --force; ./configure --prefix=${PREFIX}; make -j; make install )
+}
+make_metaio
+make_libframe
+```
 
 # Install LAL
-* Install libframe, metaio, lal
 
 # Install GstLAL, the additional plugin in gstreamer 
 * In the order of gstlal, gstlal-ugly(need framecpp), gstlal-calibration, gstlal-inspiral.
@@ -48,4 +59,10 @@ yum install pygobject3-devel
 ImportError: /usr/lib64/gobject-introspection/giscanner/_giscanner.so: undefined symbol: PyUnicodeUCS4_DecodeUTF8
 ```
 So, I recompile Python2 with --enable-unicode=ucs4
+
+
+
+# Install framecpp from the LDAS_tool gitlab repository:
+* Need to build Boost-1.73 first.
+* git clone LDAS_Tool from https://git.ligo.org/ldastools/LDAS_Tools and build. 
 
