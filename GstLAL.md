@@ -45,6 +45,22 @@ make_libframe
 ```
 
 # Install LAL
+```
+#export PATH=/pkg/kagra/local/bin:${PATH}
+PREFIX=${HOME}/local
+export LD_LIBRARY_PATH=${HOME}/local/lib:${LD_LIBRARY_PATH}
+export PYTHON_ROOT=${HOME}/pkg/Python/2.7.18
+export PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig:${PYTHON_ROOT}/lib/pkgconfig:${HOME}/pkg/gsl-2.6/lib/pkgconfig
+
+CC=icc CXX=icpc F77=ifort \
+CFLAGS="-I${PYTHON_ROOT}/include/python2.7 -I${PREFIX}/include" \
+./configure --prefix=${HOME}/pkg/lal_icc --enable-openmp    --enable-python --disable-swig \
+                                         --enable-intelfft  --disable-static --enable-shared
+
+
+##            --with-hdf5=${PREFIX}/hdf5-1.10.4/bin/h5cc
+
+```
 
 # Install GstLAL, the additional plugin in gstreamer 
 * In the order of gstlal, gstlal-ugly(need framecpp), gstlal-calibration, gstlal-inspiral.
