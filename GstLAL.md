@@ -27,7 +27,7 @@ make_all gst-plugins-base
 make_all gst-plugins-good --disable-x
 make_all gst-plugins-bad
 ```
-# Install libframe, metaio
+# Install framel, metaio
 ```
 PREFIX=${HOME}/local
 make_metaio() {
@@ -35,31 +35,39 @@ make_metaio() {
  tar zxvf metaio-8.5.1.tar.gz
  ( cd metaio-8.5.1; ./configure --prefix=${PREFIX}; make -j; make install )
 }
-make_libframe() {
- curl -O https://lappweb.in2p3.fr/virgo/FrameL/libframe-8.33
- tar zxvf libframe-8.33.tar.gz
+NOT_UNSED_make_libframe() {
+curl -O https://lappweb.in2p3.fr/virgo/FrameL/libframe-8.33
+tar zxvf libframe-8.33.tar.gz
  ( cd v8r33; autoreconf --install --force; ./configure --prefix=${PREFIX}; make -j; make install )
 }
+make_framel() {
+  curl -O http://software.igwn.org/lscsoft/source/framel-8.40.1.tar.xz
+  unxz framel-8.40.1.tar.xz
+  tar xvf framel-8.40.1.tar
+  ( cd framel-8.40.1; cmake -DCMAKE_INSTALL_PREFIX=${HOME}/local .. ; make -j; make install )
+}
 make_metaio
-make_libframe
+make_framel
 ```
 
 # Install LAL
 ```
 #export PATH=/pkg/kagra/local/bin:${PATH}
+## sed -i "s/-lfftw3/-mkl/g" lalpulsar/configure
+## sed -i "s/-lfftw3f/-mklf/g" lalpulsar/configure
+
 PREFIX=${HOME}/local
-export LD_LIBRARY_PATH=${HOME}/local/lib:${LD_LIBRARY_PATH}
+export LD_LIBRARY_PATH=${HOME}/local/lib:${PREFIX}/lib64:${LD_LIBRARY_PATH}
 export PYTHON_ROOT=${HOME}/pkg/Python/2.7.18
-export PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig:${PYTHON_ROOT}/lib/pkgconfig:${HOME}/pkg/gsl-2.6/lib/pkgconfig
+export PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig:${PREFIX}/lib64/pkgconfig:${PYTHON_ROOT}/lib/pkgconfig:${HOME}/pkg/gsl-2.6/lib/pkgconfig
 
 CC=icc CXX=icpc F77=ifort \
 CFLAGS="-I${PYTHON_ROOT}/include/python2.7 -I${PREFIX}/include" \
-./configure --prefix=${HOME}/pkg/lal_icc --enable-openmp    --enable-python --disable-swig \
+FFTW3_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/include/fftw" \
+FFTW3_LIBS="-mkl" \
+./configure --prefix=${HOME}/pkg/lal_icc --enable-openmp --enable-python --disable-swig  \
                                          --enable-intelfft  --disable-static --enable-shared
-
-
 ##            --with-hdf5=${PREFIX}/hdf5-1.10.4/bin/h5cc
-
 ```
 
 # Install GstLAL, the additional plugin in gstreamer 
