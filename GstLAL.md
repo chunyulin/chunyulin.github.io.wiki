@@ -79,14 +79,20 @@ FFTW3_LIBS="-mkl" \
 # Install GstLAL, the additional plugin in gstreamer 
 * In the order of gstlal, gstlal-ugly(need framecpp), gstlal-calibration, gstlal-inspiral.
 ```
+module load python/2.7.18
 
-```
+export XDG_DATA_DIRS=${HOME}/local/share
+export GI_TYPELIB_PATH=${HOME}/local/lib/girepository-1.0
+export GST_PLUGIN_PATH=${HOME}/local/lib/gstreamer-1.0
 
-```
-yum install pygobject3-devel
+export PKG_CONFIG_PATH=${HOME}/pkg/gsl-2.6/lib/pkgconfig:${HOME}/local/lib/pkgconfig:${HOME}/local/lib64/pkgconfig:${HOME}/pkg/lal_icc/lib/pkgconfig
+
+CC=icc \
+FFTW_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/include/fftw" FFTW_LIBS="-mkl" \
 ./configure --prefix=${HOME}/local --without-doxygen
 ```
 
+# Misc
 * gstlal-inspiral seems cannot find Py_TPFLAGS_CHECKTYPES (when compiled by python3)
 * When compile gstlal by python2, I encounter 
 ```
