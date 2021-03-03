@@ -105,6 +105,8 @@ FFTW_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/
 ./configure --prefix=${HOME}/local --without-doxygen
 ```
 
+***ModuleNotFoundError: No module named 'encodings'***
+
 # Misc
 * gstlal-inspiral seems cannot find Py_TPFLAGS_CHECKTYPES (when compiled by python3)
 * When compile gstlal by python2, I encounter 
