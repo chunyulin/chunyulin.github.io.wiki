@@ -18,16 +18,17 @@ VER=1.16.3
 
 make_all() {
   code=$1
+  extra=$2
   ver=${VER}
   curl -O https://gstreamer.freedesktop.org/src/${code}/${code}-${VER}.tar.xz
   unxz ${code}-${VER}.tar.xz
   tar xvf ${code}-${VER}.tar
-  ( cd ${code}-${VER}; ./configure --prefix=${PREFIX}; make -j; make install )
+  ( cd ${code}-${VER}; ./configure --prefix=${PREFIX} ${extra}; make -j; make install )
 }
 
 make_all gstreamer
 make_all gst-plugins-base
-make_all gst-plugins-good
+make_all gst-plugins-good --disable-x
 make_all gst-plugins-bad
 ```
 
