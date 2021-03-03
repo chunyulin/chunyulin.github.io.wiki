@@ -5,9 +5,9 @@ Env: CentOS7 + gcc 4.8.5 + python 2.7.18.
 The installation sequence are:
 - metaio libframe gsl hdf5
 - python
-- gstreamer + plugins
-- lalsuite
-- gstlal
+  - gstreamer + plugins
+  - lalsuite
+       - gstlal
 
 
 
