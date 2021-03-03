@@ -45,16 +45,13 @@ make_all gst-plugins-bad
 ```
 # Install framel, metaio
 ```
+module load cmake
+
 PREFIX=${HOME}/local
 make_metaio() {
  curl -O http://software.igwn.org/lscsoft/source/metaio-8.5.1
  tar zxvf metaio-8.5.1.tar.gz
  ( cd metaio-8.5.1; ./configure --prefix=${PREFIX}; make -j; make install )
-}
-NOT_UNSED_make_libframe() {
-curl -O https://lappweb.in2p3.fr/virgo/FrameL/libframe-8.33
-tar zxvf libframe-8.33.tar.gz
- ( cd v8r33; autoreconf --install --force; ./configure --prefix=${PREFIX}; make -j; make install )
 }
 make_framel() {
   curl -O http://software.igwn.org/lscsoft/source/framel-8.40.1.tar.xz
@@ -62,8 +59,15 @@ make_framel() {
   tar xvf framel-8.40.1.tar
   ( cd framel-8.40.1; cmake -DCMAKE_INSTALL_PREFIX=${HOME}/local .. ; make -j; make install )
 }
+make_gsl() {
+ curl -O https://mirror.ossplanet.net/gnu/gsl/gsl-2.6.tar.gz
+ tar zxvf gsl-2.6.tar.gz
+ ( cd gsl-2.6; CC=icc ./configure --prefix=${HOME}/pkg/gsl-2.6; make -j6; make install )
+}
+
 make_metaio
 make_framel
+make_gsl
 ```
 
 # Install LAL
