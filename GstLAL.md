@@ -23,10 +23,9 @@ make; make install
 ```
 # yum install libxml2-devel glib2-devel bison flex orc-devel openssl-devel
 
-# cat gocom_all
 export PKG_CONFIG_PATH=${HOME}/local/lib/pkgconfig
-PREFIX=${HOME}/local
 VER=1.16.3
+PREFIX=${HOME}/pkg/gstreamer-${VER}
 
 make_all() {
   code=$1
@@ -35,7 +34,7 @@ make_all() {
   curl -O https://gstreamer.freedesktop.org/src/${code}/${code}-${VER}.tar.xz
   unxz ${code}-${VER}.tar.xz
   tar xvf ${code}-${VER}.tar
-  ( cd ${code}-${VER}; ./configure --prefix=${PREFIX} ${extra}; make -j; make install )
+  ( cd ${code}-${VER}; CC=icc CXX=icpc ./configure --prefix=${PREFIX} ${extra}; make -j; make install )
 }
 
 make_all gstreamer
