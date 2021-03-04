@@ -90,7 +90,8 @@ FFTW3_LIBS="-mkl" \
 ```
 
 # Install GstLAL, the additional plugin in gstreamer 
-* In the order of gstlal, gstlal-ugly(need framecpp), gstlal-calibration, gstlal-inspiral.
+- Install gstlal, gstlal-ugly(need framecpp), gstlal-calibration, gstlal-inspiral.
+- Need gstreamer > 1.14, so we compile gstreamer from source.
 ```
 module load python/2.7.18
 
