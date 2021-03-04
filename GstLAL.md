@@ -5,6 +5,7 @@ Env: CentOS7 + gcc 4.8.5 + python 2.7.18.
 The installation sequence are:
 - metaio libframe gsl hdf5
 - python
+  - LDAS_framecpp
   - gstreamer + plugins
   - lalsuite
        - gstlal
@@ -18,6 +19,24 @@ CC=icc  \
     --with-icc --with-cxx-main=icpc --with-threads --enable-unicode=ucs4
 make; make install
 ```
+
+# Install Boost
+```
+./bootstrap.sh --prefix=${HOME}/pkg/boost-1.75
+./b2
+./b2 headers
+./b2 install
+```
+
+# Install Framecpp
+```
+#git clone https://git.ligo.org/ldastools/LDAS_Tools.git
+cmake -DBUILD_FRAMECPP_ONLY=ON \
+      -DCMAKE_INSTALL_PREFIX=${HOME}/pkg/ldas    \
+      -DBOOST_LIBRARYDIR=${HOME}/pkg/boost-1.75/lib     \
+      -DBOOST_INCLUDEDIR=${HOME}/pkg/boost-1.75/include ..
+```
+
 # Install gstreamer (>1.16.3)
 - Compile gstreamer, plugin-base, plugin-good, plugin-bad. 
 ```
@@ -106,7 +125,6 @@ FFTW_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/
 ./configure --prefix=${HOME}/local --without-doxygen
 ```
 
-***ModuleNotFoundError: No module named 'encodings'***
 
 # Misc
 * gstlal-inspiral seems cannot find Py_TPFLAGS_CHECKTYPES (when compiled by python3)
