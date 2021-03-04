@@ -114,7 +114,7 @@ FFTW_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/
 ```
 ImportError: /usr/lib64/gobject-introspection/giscanner/_giscanner.so: undefined symbol: PyUnicodeUCS4_DecodeUTF8
 ```
-So, I recompile Python2 with --enable-unicode=ucs4
+The error disappear by recompiling Python2 with --enable-unicode=ucs4. (Note: PYTHONHOME/PATH is not needed usually)
 
 
 
