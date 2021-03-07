@@ -37,10 +37,10 @@ python setup.py install
 ```
 #git clone https://git.ligo.org/ldastools/LDAS_Tools.git
 #set python env
+sed -i "s/^set(installDir.*)/set(installDir /pkg/lsc)/g" CMakeLists.txt 
 cmake -DBUILD_FRAMECPP_ONLY=ON \
-      -DCMAKE_INSTALL_PREFIX=${HOME}/pkg/ldas    \
       -DBOOST_LIBRARYDIR=${HOME}/pkg/boost-1.75/lib     \
-      -DBOOST_INCLUDEDIR=${HOME}/pkg/boost-1.75/include ..
+      -DBOOST_INCLUDEDIR=${HOME}/pkg/boost-1.75/include .
 ```
 
 # Install gstreamer (>1.16.3)
