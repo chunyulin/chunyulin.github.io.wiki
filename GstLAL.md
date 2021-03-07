@@ -36,6 +36,7 @@ python setup.py install
 # Install Framecpp
 ```
 #git clone https://git.ligo.org/ldastools/LDAS_Tools.git
+#set python env
 cmake -DBUILD_FRAMECPP_ONLY=ON \
       -DCMAKE_INSTALL_PREFIX=${HOME}/pkg/ldas    \
       -DBOOST_LIBRARYDIR=${HOME}/pkg/boost-1.75/lib     \
