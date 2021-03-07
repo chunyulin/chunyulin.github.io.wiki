@@ -114,8 +114,8 @@ FFTW3_LIBS="-mkl" \
 ```
 
 # Install GstLAL, the additional plugin in gstreamer 
-- Install gstlal, gstlal-ugly(need framecpp), gstlal-calibration, gstlal-inspiral.
-- Need gstreamer > 1.14, so we compile gstreamer from source.
+- Install gstlal, gstlal-ugly, gstlal-calibration, gstlal-inspiral.
+- Need gstreamer > 1.14.
 ```
 module load python/2.7.18
 
@@ -129,7 +129,7 @@ CC=icc \
 FFTW_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/include/fftw" FFTW_LIBS="-mkl" \
 ./configure --prefix=${HOME}/local --without-doxygen
 ```
-
+*** GSTLAL-INSPIRAL: to make target `lnP_template_signal_BBH_logm_reweighted_mchirp.hdf5', needed by `all-am'.  Stop. ***
 
 # Misc
 * gstlal-inspiral seems cannot find Py_TPFLAGS_CHECKTYPES (when compiled by python3)
