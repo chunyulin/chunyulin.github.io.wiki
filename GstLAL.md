@@ -5,6 +5,7 @@ Env: CentOS7 + gcc 4.8.5 + python 2.7.18.
 The installation sequence are:
 - metaio libframe gsl hdf5
 - python
+  - python-ligo-lw
   - LDAS_framecpp
   - gstreamer + plugins
   - lalsuite
@@ -26,6 +27,10 @@ make; make install
 ./b2
 ./b2 headers
 ./b2 install
+```
+# Install python-ligo-lw
+```
+python setup.py install
 ```
 
 # Install Framecpp
