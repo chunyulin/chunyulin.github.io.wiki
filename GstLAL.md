@@ -140,8 +140,3 @@ ImportError: /usr/lib64/gobject-introspection/giscanner/_giscanner.so: undefined
 The error disappear by recompiling Python2 with --enable-unicode=ucs4. (Note: PYTHONHOME/PATH is not needed usually)
 
 
-
-# Install framecpp from the LDAS_tool gitlab repository:
-* Need to build Boost-1.73 first.
-* git clone LDAS_Tool from https://git.ligo.org/ldastools/LDAS_Tools and build. 
-
