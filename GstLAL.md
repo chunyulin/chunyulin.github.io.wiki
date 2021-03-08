@@ -147,11 +147,10 @@ done
 *** GSTLAL-INSPIRAL: to make target `lnP_template_signal_BBH_logm_reweighted_mchirp.hdf5', needed by `all-am'.  Stop. ***
 
 # Misc
-* gstlal-inspiral seems cannot find Py_TPFLAGS_CHECKTYPES (when compiled by python3)
-* When compile gstlal by python2, I encounter 
+- When compile gstlal by python2, I encounter 
 ```
 ImportError: /usr/lib64/gobject-introspection/giscanner/_giscanner.so: undefined symbol: PyUnicodeUCS4_DecodeUTF8
 ```
 The error disappear by recompiling Python2 with --enable-unicode=ucs4. (Note: PYTHONHOME/PATH is not needed usually)
-
+- ImportError: /pkg/gcc9/Python/3.8.5_armpl/lib/python3.8/site-packages/PIL/_imaging.cpython-38-aarch64-linux-gnu.so: ELF load command alignment not page-aligned. Upgrade Pillow would solve this issue.
 
