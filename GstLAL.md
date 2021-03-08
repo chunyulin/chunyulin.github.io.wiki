@@ -118,17 +118,30 @@ FFTW3_LIBS="-mkl" \
 - Install gstlal, gstlal-ugly, gstlal-calibration, gstlal-inspiral.
 - Need gstreamer > 1.14.
 ```
-module load python/2.7.18
+TARGET=gstlal-1.8.0
+TARGET=gstlal-ugly-1.9.0
+TARGET=gstlal-calibration-1.3.0
+TARGET=gstlal-burst-0.3.0
+TARGET=gstlal-inspiral-1.9.0
 
-export XDG_DATA_DIRS=${HOME}/local/share
-export GI_TYPELIB_PATH=${HOME}/local/lib/girepository-1.0
-export GST_PLUGIN_PATH=${HOME}/local/lib/gstreamer-1.0
+if [ ! -f "${TARGET}.tar.gz" ]; then wget http://software.ligo.org/lscsoft/source/${TARGET}.tar.gz; fi
+tar zxvf ${TARGET}.tar.gz
 
-export PKG_CONFIG_PATH=${HOME}/pkg/gsl-2.6/lib/pkgconfig:${HOME}/local/lib/pkgconfig:${HOME}/local/lib64/pkgconfig:${HOME}/pkg/lal_icc/lib/pkgconfig
+GST=/pkg/lsc
+LAL=/pkg/lsc/lal
+export XDG_DATA_DIRS=${GST}/share
+export GI_TYPELIB_PATH=${GST}/lib/girepository-1.0
+export GST_PLUGIN_PATH=${GST}/lib/gstreamer-1.0
 
-CC=icc \
-FFTW_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/include/fftw" FFTW_LIBS="-mkl" \
-./configure --prefix=${HOME}/local --without-doxygen
+export LD_LIBRARY_PATH=${GST}/lib:${GST}/lib64:${LAL}/lib:${LD_LIBRARY_PATH}
+export PKG_CONFIG_PATH=${GST}/lib/pkgconfig:${GST}/lib64/pkgconfig:${LAL}/lib/pkgconfig:${PKG_CONFIG_PATH}
+
+(cd ${TARGET}; \
+./configure --prefix=${GST} --without-doxygen; make -j; make install )
+
+#PYTHON=python3 CC=icc CXX=icpc
+#FFTW_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/include/fftw" FFTW_LIBS="-mkl" \
+#GSL_LIBS="-L/user/p00lcy01/pkg/gsl-2.6/lib -lgsl -lgslcblas -lm" \
 ```
 *** GSTLAL-INSPIRAL: to make target `lnP_template_signal_BBH_logm_reweighted_mchirp.hdf5', needed by `all-am'.  Stop. ***
 
