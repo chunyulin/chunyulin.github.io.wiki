@@ -147,6 +147,7 @@ done
 *** GSTLAL-INSPIRAL: to make target `lnP_template_signal_BBH_logm_reweighted_mchirp.hdf5', needed by `all-am'.  Stop. ***
 
 # Misc
+- For GWDA, ```pip install pyRXP, lscsoft-glue, ligo.segments```
 - When compile gstlal by python2, I encounter 
 ```
 ImportError: /usr/lib64/gobject-introspection/giscanner/_giscanner.so: undefined symbol: PyUnicodeUCS4_DecodeUTF8
