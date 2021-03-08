@@ -118,6 +118,8 @@ FFTW3_LIBS="-mkl" \
 - Install gstlal, gstlal-ugly, gstlal-calibration, gstlal-inspiral.
 - Need gstreamer > 1.14.
 ```
+##yum install cairo-devel cairo-gobject-devel gobject-introspection-dev
+
 TARGET=gstlal-1.8.0
 TARGET=gstlal-ugly-1.9.0
 TARGET=gstlal-calibration-1.3.0
