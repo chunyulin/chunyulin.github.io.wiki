@@ -120,17 +120,18 @@ FFTW3_LIBS="-mkl" \
 ```
 ##yum install cairo-devel cairo-gobject-devel gobject-introspection-dev pygobject3-devel
 
-TARGET=gstlal-1.8.0
-TARGET=gstlal-ugly-1.9.0
-TARGET=gstlal-calibration-1.3.0
-TARGET=gstlal-burst-0.3.0
-TARGET=gstlal-inspiral-1.9.0
-
-if [ ! -f "${TARGET}.tar.gz" ]; then wget http://software.ligo.org/lscsoft/source/${TARGET}.tar.gz; fi
-tar zxvf ${TARGET}.tar.gz
+#!/bin/bash
+#git clone https://git.ligo.org/lscsoft/gstlal
+TARGET="gstlal gstlal-ugly gstlal-calibration gstlal-burst gstlal-inspiral"
 
 GST=/pkg/lsc
 LAL=/pkg/lsc/lal
+
+module purge
+module load gcc9/gsl gcc9/fftw
+module load gcc9/python/armpl
+source ${GST}/init
+
 export XDG_DATA_DIRS=${GST}/share
 export GI_TYPELIB_PATH=${GST}/lib/girepository-1.0
 export GST_PLUGIN_PATH=${GST}/lib/gstreamer-1.0
@@ -138,12 +139,10 @@ export GST_PLUGIN_PATH=${GST}/lib/gstreamer-1.0
 export LD_LIBRARY_PATH=${GST}/lib:${GST}/lib64:${LAL}/lib:${LD_LIBRARY_PATH}
 export PKG_CONFIG_PATH=${GST}/lib/pkgconfig:${GST}/lib64/pkgconfig:${LAL}/lib/pkgconfig:${PKG_CONFIG_PATH}
 
-(cd ${TARGET}; \
-./configure --prefix=${GST} --without-doxygen; make -j; make install )
-
-#PYTHON=python3 CC=icc CXX=icpc
-#FFTW_CFLAGS="-mkl -I/zfs/pkg/intel/compilers_and_libraries_2019.4.243/linux/mkl/include/fftw" FFTW_LIBS="-mkl" \
-#GSL_LIBS="-L/user/p00lcy01/pkg/gsl-2.6/lib -lgsl -lgslcblas -lm" \
+for i in ${TARGET}; do
+  (cd ${i}; echo | ./00init.sh; ./configure --prefix=${GST} --without-doxygen; make -j; make install )
+  if [ ! $? -eq 0 ]; then exit -1;  fi
+done
 ```
 *** GSTLAL-INSPIRAL: to make target `lnP_template_signal_BBH_logm_reweighted_mchirp.hdf5', needed by `all-am'.  Stop. ***
 
