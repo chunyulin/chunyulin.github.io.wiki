@@ -1,3 +1,8 @@
+# Services
+- knm8: frontier-squid
+
+
+# Spec
 * 144 nodes (Accepted on 2018.06)
 
 * Electricity ~ 400 kWh/yr, 2 Mil MO. Maintainence fee ~ 1.4 Mil (17 Mil * 8%). 
