@@ -14,10 +14,9 @@
 * Storage: 3D-Xpoint/ Luster
 * Networking: OmniPath, 140.110.9.121~128/24
 
-## Storage: (how it mounts? not in fstab?)
-- mds[01-02]:
-- oss[01-02]: Each has a 94TB block space (42x 5.5TB HDD)
-
-## WNs
-- c[017-160]: 9-group * 16 nodes
- 
+## Node layout:
+- knm[1-8]:    192.168.1.[1-8]
+- mds[01-02]:  192.168.1.20[1-2]
+- oss[01-02]:  192.168.1.20[3-4] Each has a 94TB block space (42x 5.5TB HDD)
+- c[017-160]:  192.168.1.[017-160]   9-group * 16 nodes
+- BMC sement: 192.168.4.*
