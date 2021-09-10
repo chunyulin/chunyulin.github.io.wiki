@@ -8,7 +8,7 @@
   - Altos R360 F4 (CE+Mgm)
   - (Intel Omni-Path Director Class Switches 100 Series)
   - 10GbE Switch (Arista 7050SX)
-  - DDN StrorageScaler 8462 + (DDN StrorageScaler 8462+DDN EF4024)
+  - DDN StrorageScaler 8462 + (DDN StrorageScaler 8462 (84 drive)+DDN EF4024)
 * Electricity ~ 400 kWh/yr, 2 Mil MO. Maintainence fee ~ 1.4 Mil (17 Mil * 8%). 
 * CPU: Xeon Phi 7295 (72-core*4 @ 1.5GHz, TDP 320W)
 * Storage: 3D-Xpoint/ Luster
